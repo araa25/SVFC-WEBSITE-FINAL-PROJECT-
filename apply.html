@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Job</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background-color: #f9f9f9;
+    }
+    .application-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .application-form h2 {
+      color: #FF00FF;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #FF00FF;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #e600e6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="application-form">
+    <h2>Apply for: <span id="job-title">Job Title</span></h2>
+    <form action="#" method="post">
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Contact Number</label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+
+      <div class="form-group">
+        <label for="resume">Paste Your Resume</label>
+        <textarea id="resume" name="resume" rows="6" placeholder="Paste your resume or cover letter here..." required></textarea>
+      </div>
+
+      <button onclick="submitApplication()">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const position = params.get('position') || 'Job';
+    document.getElementById('job-title').textContent = decodeURIComponent(position.replace(/\+/g, ' '));
+
+  function submitApplication() {
+    const params = new URLSearchParams(window.location.search);
+    const position = params.get('position');
+    if (position) {
+      localStorage.setItem('applied_' + position, 'true');
+    }
+    alert('Application submitted!');
+    window.location.href = 'index.html'; // Or your job listing page
+  }
+  </script>
+
+</body>
+</html>

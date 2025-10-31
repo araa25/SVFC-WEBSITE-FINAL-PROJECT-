@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>St. Vincent de Ferrer College Inc.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <nav class="main-nav">
+      <div class="logo-container">
+        <a href="index.html" class="logo">                   
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE_0jwO5TYPEyGkKGof4V3wUD3gyhdmETDOg&s" alt="SVFC Logo">
+        </a>
+        <div class="school-info">
+          <h1 class="school-name">St. Vincent de Ferrer College of Camarin, Inc.</h1>
+          <p class="school-description">The Home of Quality and Innovative Education</p>
+        </div>
+      </div>
+      <div class="menu-toggle">&#9776;</div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="registrar.html">Registrar</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Job Listings Section -->
+  <section class="job-section">
+    <div class="jobs-intro">
+      <h2 class="jobs-title">JOBS</h2>
+      <p class="jobs-description">
+        Be part of a vibrant community where passion meets purpose. At St. Vincent de Ferrer College of Camarin, Inc., we value innovation, service, and growth. Work alongside dedicated professionals in shaping young minds, while enriching your career in a supportive, faith-centered environment. Your journey starts here!
+      </p>
+    </div>
+<br> <br> 
+    <h3 class="available-positions-heading">Available Positions</h3>
+
+    <div class="job-card">
+      <h4 class="job-title">Alternative Learning Support Teacher</h4>
+      <span class="job-meta">Full-time · Caloocan Campus</span>
+      <p class="job-description">Support learners with alternative approaches to education in a student-centered environment.</p>
+      <button onclick="window.location.href='apply.html?position=School+Alternative Learning Support Teacher" class="apply-button">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h4 class="job-title">Marketing Specialist</h4>
+      <span class="job-meta">Full-time · Caloocan Campus</span>
+      <p class="job-description">Plan and implement marketing strategies to promote school programs and events.</p>
+      <button onclick="window.location.href='apply.html?position=School+Marketing Speacialist'" class="apply-button">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h4 class="job-title">IT Support Technician</h4>
+      <span class="job-meta">Full-time · Caloocan Campus</span>
+      <p class="job-description">Maintain and troubleshoot school systems, devices, and network infrastructure.</p>
+      <button onclick="window.location.href='apply.html?position=School+IT Support Techician'" class="apply-button">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h4 class="job-title">School Librarian</h4>
+      <span class="job-meta">Full-time · Caloocan Campus</span>
+      <p class="job-description">Organize resources, assist student research, and manage both physical and digital libraries.</p>
+      <button onclick="window.location.href='apply.html?position=School+School Librarian" class="apply-button">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h4 class="job-title">Guidance Counselor</h4>
+      <span class="job-meta">Part-time · Caloocan Campus</span>
+      <p class="job-description">Provide counseling, support student well-being, and coordinate academic guidance plans.</p>
+      <button onclick="window.location.href='apply.html?position=School+Guidance Counselor'" class="apply-button">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h4 class="job-title">English Teacher (Senior High)</h4>
+      <span class="job-meta">Full-time · Caloocan Campus</span>
+      <p class="job-description">Teach grammar, composition, and literature with a focus on critical thinking and communication.</p>
+      <button onclick="window.location.href='apply.html?position=School+English Teacher'" class="apply-button">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h4 class="job-title">School Nurse</h4>
+      <span class="job-meta">Full-time · Caloocan Campus</span>
+      <p class="job-description">Deliver first aid, monitor student health, and coordinate emergency response protocols.</p>
+      <button onclick="window.location.href='apply.html?position=School+School Nurse'" class="apply-button">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h4 class="job-title">Administrative Assistant</h4>
+      <span class="job-meta">Full-time · Caloocan Campus</span>
+      <p class="job-description">Assist in daily office tasks, document processing, and school administration support.</p>
+      <button onclick="window.location.href='apply.html?position=School+Administrative Assistant'" class="apply-button">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h4 class="job-title">Junior High Math Teacher</h4>
+      <span class="job-meta">Full-time · Caloocan Campus</span>
+      <p class="job-description">Teach foundational math topics to junior high school students using modern methods.</p>
+      <button onclick="window.location.href='apply.html?position=School+Junior High School Math Teacher'" class="apply-button">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h4 class="job-title">Campus Security Officer</h4>
+      <span class="job-meta">Full-time · Caloocan Campus</span>
+      <p class="job-description">Ensure safety protocols are followed and protect the well-being of students and staff.</p>
+      <button onclick="window.location.href='apply.html?position=School+Campus Security Officer'" class="apply-button">Apply Now</button>
+    </div>
+  </section>
+  <script>
+    function apply(position) {
+      localStorage.setItem('applied_' + position, 'true');
+      window.location.href = 'apply.html?position=' + encodeURIComponent(position);
+    }
+  
+    document.addEventListener("DOMContentLoaded", () => {
+      const jobCards = document.querySelectorAll(".job-card");
+  
+      jobCards.forEach(card => {
+        const title = card.querySelector(".job-title").innerText;
+  
+        // Remove Apply Now and any message for School Nurse
+        if (title === "School Nurse") {
+          const applyButton = card.querySelector(".apply-button");
+          if (applyButton) {
+            applyButton.remove(); // Remove Apply Now button
+          }
+          return; // Skip rest of logic for School Nurse
+        }
+  
+        const applied = localStorage.getItem('applied_' + title);
+        if (applied) {
+          const appliedMessage = document.createElement("p");
+          appliedMessage.innerText = "✅ You applied for this position";
+          appliedMessage.style.color = "green";
+          appliedMessage.style.fontWeight = "bold";
+          card.appendChild(appliedMessage);
+  
+          const applyButton = card.querySelector(".apply-button");
+          if (applyButton) {
+            applyButton.disabled = true;
+            applyButton.innerText = "Already Applied";
+          }
+        }
+      });
+    });
+  </script>
+
+   <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <a href="https://www.facebook.com/SVFCofCamarinOfficialPage" target="_blank" class="footer-school">
+                    St. Vincent de Ferrer College Inc.
+                </a>
+                <p>San Vicente, Camarin, Caloocan</p>
+            </div>
+    
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+    
+    
+                <p><strong> Registrar</strong><br> 
+                    <span style="color: #ccc;">
+                        0969 - 205 - 8821 <br> 
+                        0908 - 658 - 1909 </br></span>
+                </p> <br>
+                <p><strong> Admission</strong> 
+                    <span style="color: #ccc;">
+                        <br> 0969 - 597 - 2577 <br>
+                         0969 - 597 - 2586 <br>
+                         0969 - 597 - 2587 <br>  </span>
+                </p>
+                </div>
+            <div class="social-icons">
+                <h4>Connect With Us</h4>
+                <a href="https://portal.svfc-edu.com/login" target="_blank" class="connect-link">Portal</a>
+                <a href="https://www.facebook.com/SVFCofCamarinOfficialPage" target="_blank" class="connect-link">Facebook</a>
+                <a href="https://www.youtube.com/@stvincentdeferrercollegeof4032" target="_blank" class="connect-link">YouTube</a>
+            </div>
+        </div>
+    
+        <hr>
+    
+        <div class="footer-bottom">
+            <p>&copy; 2025 St. Vincent de Ferrer College Inc. | All Rights Reserved</p>
+              <br>
+        <p> Sandara Park Tababan  </p>
+        </div>
+    </footer>
+  
+</body>
+</html>
